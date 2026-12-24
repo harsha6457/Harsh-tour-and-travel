@@ -160,7 +160,7 @@ document.getElementById('r').addEventListener('submit',function(e){
   wa('Car rental request\nName: '+x.n.value+'\nCar: '+x.v.value+'\nType: '+x.k.value+'\nStart date: '+x.t.value+'\nHours or days: '+x.q.value+'\nPickup: '+x.p.value);
 });
 
-<section><div class="grid" id="photos"></div><p id="gmsg">Loading photos</p></section>
+var API='https://api.github.com/repos/harsha6457/Harsh-tour-and-travel/contents/gallery';
 document.getElementById('mb').addEventListener('click',function(){
   this.setAttribute('aria-expanded',document.getElementById('menu').classList.toggle('open'));
 });
@@ -172,7 +172,7 @@ function load(){
     return r.json();
   }).then(function(list){
     box.innerHTML='';
-   list.filter(function(f){return /\.(jpg|jpeg|png)$/i.test(f.name)})
+    list.filter(function(f){return /\.jpg$/i.test(f.name)}).reverse().forEach(function(f){
       var im=new Image();im.src=f.download_url;im.alt='Our car';box.appendChild(im);
     });
     msg.textContent=box.children.length?'':'Photos coming soon.';
